@@ -7,7 +7,7 @@ from app.utils.auth import get_password_hash, create_access_token
 
 router = APIRouter()
 
-@router.post("/register", response_model=UserResponse)
+@router.post("/signup", response_model=UserResponse)
 def register(user: UserCreate, db: Session = Depends(get_db)):
     db_user = db.query(User).filter(User.email == user.email).first()
     if db_user:
